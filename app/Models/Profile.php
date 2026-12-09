@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasStoredImage;
 use App\Models\Contracts\HasImage;
+use App\Support\Markdown;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -28,7 +29,7 @@ class Profile extends Model implements HasImage
     /**
      * @var list<string>
      */
-    protected $appends = ['avatar_url'];
+    protected $appends = ['avatar_url', 'about_html'];
 
     /**
      * The portfolio has a single profile row.
@@ -49,6 +50,16 @@ class Profile extends Model implements HasImage
     protected function avatarUrl(): Attribute
     {
         return Attribute::get(fn () => $this->storedImageUrl());
+    }
+
+    /**
+     * The about rendered from Markdown to safe HTML.
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function aboutHtml(): Attribute
+    {
+        return Attribute::get(fn () => Markdown::toHtml($this->about));
     }
 
     /**

@@ -167,7 +167,7 @@ return [
     */
 
     'features' => [
-     
+
         Features::resetPasswords(),
         /* @chisel-email-verification */
         Features::emailVerification(),

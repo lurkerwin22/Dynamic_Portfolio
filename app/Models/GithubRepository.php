@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Support\Markdown;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -39,6 +41,11 @@ use Illuminate\Support\Carbon;
 class GithubRepository extends Model
 {
     /**
+     * @var list<string>
+     */
+    protected $appends = ['custom_description_html'];
+
+    /**
      * Fields that come from GitHub and are refreshed on every sync.
      */
     public const SYNCED_FIELDS = [
@@ -60,6 +67,16 @@ class GithubRepository extends Model
     public function scopeOrdered(Builder $query): void
     {
         $query->orderBy('sort_order')->orderByDesc('stars')->orderByDesc('pushed_at');
+    }
+
+    /**
+     * The custom description rendered from Markdown to safe HTML.
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function customDescriptionHtml(): Attribute
+    {
+        return Attribute::get(fn () => Markdown::toHtml($this->custom_description));
     }
 
     /**

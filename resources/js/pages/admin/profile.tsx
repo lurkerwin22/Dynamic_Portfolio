@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import AdminPage from '@/components/admin/admin-page';
 import FormActions from '@/components/admin/form-actions';
 import FormField from '@/components/admin/form-field';
+import MarkdownField from '@/components/admin/markdown-field';
 import ImageField from '@/components/admin/image-field';
 import ListInput from '@/components/admin/list-input';
 import PageHeader from '@/components/admin/page-header';
@@ -136,22 +137,16 @@ export default function ProfileEdit({ profile }: { profile: Profile | null }) {
                         />
                     </FormField>
 
-                    <FormField
+                    <MarkdownField
+                        id="about"
                         label="About me"
-                        htmlFor="about"
+                        value={form.data.about}
+                        onChange={(value) => form.setData('about', value)}
                         error={form.errors.about}
-                        hint="Your short biography. Blank lines start a new paragraph."
+                        hint="Your short biography."
+                        rows={7}
                         optional
-                    >
-                        <Textarea
-                            id="about"
-                            rows={7}
-                            value={form.data.about}
-                            onChange={(e) =>
-                                form.setData('about', e.target.value)
-                            }
-                        />
-                    </FormField>
+                    />
 
                     <ListInput
                         id="interests"

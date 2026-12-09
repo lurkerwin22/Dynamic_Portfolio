@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ExperienceController;
 use App\Http\Controllers\Admin\GithubRepositoryController;
+use App\Http\Controllers\Admin\MarkdownPreviewController;
 use App\Http\Controllers\Admin\ProfileController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SkillCategoryController;
@@ -43,6 +44,10 @@ Route::middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
         Route::get('github/{repository}/edit', [GithubRepositoryController::class, 'edit'])->name('github.edit');
         Route::put('github/{repository}', [GithubRepositoryController::class, 'update'])->name('github.update');
         Route::patch('github/{repository}/toggle', [GithubRepositoryController::class, 'toggle'])->name('github.toggle');
+
+        Route::post('markdown/preview', MarkdownPreviewController::class)
+            ->middleware('throttle:60,1')
+            ->name('markdown.preview');
 
         Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
         Route::patch('messages/{message}', [ContactMessageController::class, 'update'])->name('messages.update');

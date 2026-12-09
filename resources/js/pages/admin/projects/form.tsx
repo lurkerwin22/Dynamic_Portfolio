@@ -3,13 +3,13 @@ import type { FormEvent } from 'react';
 import AdminPage from '@/components/admin/admin-page';
 import FormActions from '@/components/admin/form-actions';
 import FormField from '@/components/admin/form-field';
+import MarkdownField from '@/components/admin/markdown-field';
 import ImageField from '@/components/admin/image-field';
 import ListInput from '@/components/admin/list-input';
 import PageHeader from '@/components/admin/page-header';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import admin from '@/routes/admin';
 import type { Project } from '@/types';
 
@@ -59,22 +59,16 @@ export default function ProjectForm({ project }: { project: Project | null }) {
                         />
                     </FormField>
 
-                    <FormField
+                    <MarkdownField
+                        id="description"
                         label="Description"
-                        htmlFor="description"
+                        value={form.data.description}
+                        onChange={(value) => form.setData('description', value)}
                         error={form.errors.description}
                         hint="What it does, why you built it, and your role."
-                    >
-                        <Textarea
-                            id="description"
-                            rows={5}
-                            value={form.data.description}
-                            onChange={(e) =>
-                                form.setData('description', e.target.value)
-                            }
-                            required
-                        />
-                    </FormField>
+                        rows={5}
+                        required
+                    />
 
                     <ListInput
                         id="technologies"

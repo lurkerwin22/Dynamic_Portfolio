@@ -4,6 +4,7 @@ import type { FormEvent } from 'react';
 import AdminPage from '@/components/admin/admin-page';
 import FormActions from '@/components/admin/form-actions';
 import FormField from '@/components/admin/form-field';
+import MarkdownField from '@/components/admin/markdown-field';
 import PageHeader from '@/components/admin/page-header';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -85,25 +86,18 @@ export default function GithubEdit({
                         />
                     </FormField>
 
-                    <FormField
+                    <MarkdownField
+                        id="custom_description"
                         label="Portfolio description"
-                        htmlFor="custom_description"
+                        value={form.data.custom_description}
+                        onChange={(value) =>
+                            form.setData('custom_description', value)
+                        }
                         error={form.errors.custom_description}
                         hint="Replaces the GitHub description on your portfolio. Leave empty to use GitHub's."
+                        rows={4}
                         optional
-                    >
-                        <Textarea
-                            id="custom_description"
-                            rows={4}
-                            value={form.data.custom_description}
-                            onChange={(e) =>
-                                form.setData(
-                                    'custom_description',
-                                    e.target.value,
-                                )
-                            }
-                        />
-                    </FormField>
+                    />
 
                     <FormField
                         label="Extra information"

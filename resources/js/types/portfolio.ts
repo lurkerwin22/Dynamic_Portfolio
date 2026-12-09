@@ -6,6 +6,7 @@ export type Profile = {
     email: string | null;
     intro: string | null;
     about: string | null;
+    about_html: string | null;
     interests: string[] | null;
     avatar_url: string | null;
     resume_url: string | null;
@@ -43,6 +44,7 @@ export type Experience = {
     start_date: string;
     end_date: string | null;
     description: string | null;
+    description_html: string | null;
     sort_order: number;
 };
 
@@ -50,6 +52,7 @@ export type Project = {
     id: number;
     title: string;
     description: string;
+    description_html: string | null;
     technologies: string[] | null;
     image_url: string | null;
     github_url: string | null;
@@ -70,6 +73,7 @@ export type Competition = {
     role: string | null;
     achievement: string | null;
     description: string | null;
+    description_html: string | null;
     image_url: string | null;
     url: string | null;
     sort_order: number;
@@ -93,6 +97,7 @@ export type GithubRepository = {
     is_visible?: boolean;
     custom_title: string | null;
     custom_description: string | null;
+    custom_description_html?: string | null;
     notes: string | null;
     sort_order?: number;
 };

@@ -4,10 +4,10 @@ import AdminPage from '@/components/admin/admin-page';
 import ChoiceSelect from '@/components/admin/choice-select';
 import FormActions from '@/components/admin/form-actions';
 import FormField from '@/components/admin/form-field';
+import MarkdownField from '@/components/admin/markdown-field';
 import ImageField from '@/components/admin/image-field';
 import PageHeader from '@/components/admin/page-header';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { competitionTypeLabels, toDateInput } from '@/lib/portfolio';
 import admin from '@/routes/admin';
 import type { Competition } from '@/types';
@@ -159,22 +159,16 @@ export default function CompetitionForm({
                         </FormField>
                     </div>
 
-                    <FormField
+                    <MarkdownField
+                        id="description"
                         label="Description"
-                        htmlFor="description"
+                        value={form.data.description}
+                        onChange={(value) => form.setData('description', value)}
                         error={form.errors.description}
                         hint="What you built and what you learned."
+                        rows={5}
                         optional
-                    >
-                        <Textarea
-                            id="description"
-                            rows={5}
-                            value={form.data.description}
-                            onChange={(e) =>
-                                form.setData('description', e.target.value)
-                            }
-                        />
-                    </FormField>
+                    />
 
                     <ImageField
                         id="image"

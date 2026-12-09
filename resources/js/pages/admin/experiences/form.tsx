@@ -4,9 +4,9 @@ import AdminPage from '@/components/admin/admin-page';
 import ChoiceSelect from '@/components/admin/choice-select';
 import FormActions from '@/components/admin/form-actions';
 import FormField from '@/components/admin/form-field';
+import MarkdownField from '@/components/admin/markdown-field';
 import PageHeader from '@/components/admin/page-header';
 import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { experienceTypeLabels, toDateInput } from '@/lib/portfolio';
 import admin from '@/routes/admin';
 import type { Experience } from '@/types';
@@ -141,22 +141,16 @@ export default function ExperienceForm({
                         </FormField>
                     </div>
 
-                    <FormField
+                    <MarkdownField
+                        id="description"
                         label="Description"
-                        htmlFor="description"
+                        value={form.data.description}
+                        onChange={(value) => form.setData('description', value)}
                         error={form.errors.description}
-                        hint="What you did and achieved. Blank lines start a new paragraph."
+                        hint="What you did and achieved."
+                        rows={5}
                         optional
-                    >
-                        <Textarea
-                            id="description"
-                            rows={5}
-                            value={form.data.description}
-                            onChange={(e) =>
-                                form.setData('description', e.target.value)
-                            }
-                        />
-                    </FormField>
+                    />
 
                     <FormField
                         label="Display order"

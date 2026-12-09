@@ -1,25 +1,53 @@
 import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
 
-/** A portfolio section: title in its own column on wide screens. */
+/**
+ * A portfolio section. "light" sits on the cream page, "dark" is a
+ * full-width black band. "side" puts the title in its own column on wide
+ * screens; "stacked" puts it above full-width content.
+ */
 export default function Section({
     id,
     title,
+    tone = 'light',
+    layout = 'side',
     children,
 }: {
     id: string;
     title: string;
+    tone?: 'light' | 'dark';
+    layout?: 'side' | 'stacked';
     children: ReactNode;
 }) {
+    const dark = tone === 'dark';
+
     return (
         <section
             id={id}
             aria-labelledby={`${id}-title`}
-            className="scroll-mt-20 border-t border-night-800 py-16 md:py-24"
+            className={cn(
+                'scroll-mt-16',
+                dark
+                    ? 'bg-coal-950 text-paper-50'
+                    : 'border-t border-paper-200',
+            )}
         >
-            <div className="grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
+            <div
+                className={cn(
+                    'mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24',
+                    layout === 'side' &&
+                        'grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12',
+                )}
+            >
                 <h2
                     id={`${id}-title`}
-                    className="font-display text-3xl font-semibold tracking-tight text-cream-100 lg:sticky lg:top-24 lg:self-start lg:text-4xl"
+                    className={cn(
+                        'font-display text-3xl font-semibold tracking-tight lg:text-4xl',
+                        dark ? 'text-paper-50' : 'text-coal-950',
+                        layout === 'side'
+                            ? 'lg:sticky lg:top-24 lg:self-start'
+                            : 'mb-10 md:mb-14',
+                    )}
                 >
                     {title}
                 </h2>
@@ -29,31 +57,22 @@ export default function Section({
     );
 }
 
-/** Render text with blank lines as paragraph breaks. */
-export function Paragraphs({
-    text,
-    className,
+export function Tag({
+    children,
+    tone = 'light',
 }: {
-    text: string;
-    className?: string;
+    children: ReactNode;
+    tone?: 'light' | 'dark';
 }) {
     return (
-        <div className={className}>
-            {text
-                .split(/\n\s*\n/)
-                .filter((paragraph) => paragraph.trim() !== '')
-                .map((paragraph, index) => (
-                    <p key={index} className="whitespace-pre-line">
-                        {paragraph.trim()}
-                    </p>
-                ))}
-        </div>
-    );
-}
-
-export function Tag({ children }: { children: ReactNode }) {
-    return (
-        <span className="inline-flex items-center rounded-full border border-night-800 px-2.5 py-0.5 text-xs text-cream-400">
+        <span
+            className={cn(
+                'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs',
+                tone === 'dark'
+                    ? 'border-paper-50/20 text-paper-300'
+                    : 'border-coal-950/15 text-coal-700',
+            )}
+        >
             {children}
         </span>
     );

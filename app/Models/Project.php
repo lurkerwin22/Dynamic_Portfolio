@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\HasStoredImage;
 use App\Models\Contracts\HasImage;
+use App\Support\Markdown;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -28,7 +29,7 @@ class Project extends Model implements HasImage
     /**
      * @var list<string>
      */
-    protected $appends = ['image_url'];
+    protected $appends = ['image_url', 'description_html'];
 
     /**
      * Featured first, then by manual order, newest first.
@@ -46,6 +47,16 @@ class Project extends Model implements HasImage
     protected function imageUrl(): Attribute
     {
         return Attribute::get(fn () => $this->storedImageUrl());
+    }
+
+    /**
+     * The description rendered from Markdown to safe HTML.
+     *
+     * @return Attribute<string|null, never>
+     */
+    protected function descriptionHtml(): Attribute
+    {
+        return Attribute::get(fn () => Markdown::toHtml($this->description));
     }
 
     /**
