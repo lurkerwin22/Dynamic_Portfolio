@@ -39,7 +39,7 @@ type Props = {
 };
 
 const linkClass =
-    'inline-flex items-center gap-1 text-sm text-ink-300 underline-offset-4 transition-colors hover:text-sand-300 hover:underline focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none';
+    'inline-flex items-center gap-1 text-sm text-cream-400 underline-offset-4 transition-colors hover:text-cream-200 hover:underline focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none';
 
 function ExternalLink({
     href,
@@ -76,22 +76,22 @@ function Hero({
             className="flex min-h-[calc(100svh-4rem)] scroll-mt-20 flex-col justify-center py-20"
         >
             <div className="portfolio-rise flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
-                <div className="max-w-3xl">
+                <div className="max-w-5xl">
                     {profile?.location && (
-                        <p className="mb-6 inline-flex items-center gap-1.5 text-sm text-ink-300">
+                        <p className="mb-6 inline-flex items-center gap-1.5 text-sm text-cream-400">
                             <MapPin className="size-4" />
                             {profile.location}
                         </p>
                     )}
-                    <h1 className="font-display text-5xl leading-[1.05] font-medium tracking-tight text-ink-100 sm:text-6xl lg:text-7xl">
+                    <h1 className="font-display text-[clamp(3rem,10vw,8.5rem)] leading-[0.92] font-semibold tracking-[-0.04em] text-cream-100">
                         {profile?.name ?? siteName}
                     </h1>
                     {profile?.headline && (
-                        <p className="mt-5 text-xl text-sand-300 sm:text-2xl">
+                        <p className="mt-8 max-w-2xl border-l-2 border-cream-200 pl-4 text-xl text-cream-200 sm:text-2xl">
                             {profile.headline}
                         </p>
                     )}
-                    <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-300">
+                    <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream-400">
                         {profile?.intro ??
                             (profile
                                 ? ''
@@ -100,7 +100,7 @@ function Hero({
                     <div className="mt-8 flex flex-wrap items-center gap-4">
                         <a
                             href="#contact"
-                            className="rounded-lg bg-sand-300 px-5 py-2.5 font-medium text-ink-950 transition-colors hover:bg-sand-400 focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:ring-offset-2 focus-visible:ring-offset-ink-950 focus-visible:outline-none"
+                            className="rounded-lg bg-cream-200 px-5 py-2.5 font-medium text-night-950 transition-colors hover:bg-cream-300 focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:ring-offset-2 focus-visible:ring-offset-night-950 focus-visible:outline-none"
                         >
                             Get in touch
                         </a>
@@ -109,7 +109,7 @@ function Hero({
                                 href={profile.resume_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-lg border border-ink-800 px-5 py-2.5 text-ink-100 transition-colors hover:border-ink-600 focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none"
+                                className="inline-flex items-center gap-2 rounded-lg border border-night-800 px-5 py-2.5 text-cream-100 transition-colors hover:border-night-600 focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none"
                             >
                                 <FileText className="size-4" />
                                 View CV
@@ -122,7 +122,7 @@ function Hero({
                     <img
                         src={profile.avatar_url}
                         alt={profile.name}
-                        className="size-40 shrink-0 rounded-2xl border border-ink-800 object-cover md:size-56"
+                        className="size-40 shrink-0 rounded-2xl border border-night-800 object-cover grayscale md:size-56"
                     />
                 )}
             </div>
@@ -138,24 +138,24 @@ function ExperienceList({ experiences }: { experiences: Experience[] }) {
                     key={item.id}
                     className="grid gap-2 sm:grid-cols-[10rem_1fr] sm:gap-6"
                 >
-                    <p className="pt-0.5 text-sm text-ink-300 tabular-nums">
+                    <p className="pt-0.5 text-sm text-cream-400 tabular-nums">
                         {formatDateRange(item.start_date, item.end_date)}
                     </p>
                     <div>
-                        <h3 className="text-lg font-medium text-ink-100">
+                        <h3 className="text-lg font-medium text-cream-100">
                             {item.title}
                         </h3>
-                        <p className="text-ink-300">
+                        <p className="text-cream-400">
                             {item.organization}
                             {item.location && `, ${item.location}`}
                         </p>
-                        <p className="mt-1 text-xs text-sand-300">
+                        <p className="mt-1 text-xs text-cream-200">
                             {experienceTypeLabels[item.type]}
                         </p>
                         {item.description && (
                             <Paragraphs
                                 text={item.description}
-                                className="mt-3 max-w-prose space-y-3 leading-relaxed text-ink-300"
+                                className="mt-3 max-w-prose space-y-3 leading-relaxed text-cream-400"
                             />
                         )}
                     </div>
@@ -172,8 +172,8 @@ function ProjectCard({ project }: { project: Project }) {
         <article
             className={
                 featured
-                    ? `grid overflow-hidden rounded-2xl border border-ink-800 bg-ink-900 md:col-span-2 ${project.image_url ? 'md:grid-cols-2' : ''}`
-                    : 'flex flex-col overflow-hidden rounded-2xl border border-ink-800 bg-ink-900'
+                    ? `grid overflow-hidden rounded-2xl border border-night-800 bg-night-900 md:col-span-2 ${project.image_url ? 'md:grid-cols-2' : ''}`
+                    : 'flex flex-col overflow-hidden rounded-2xl border border-night-800 bg-night-900'
             }
         >
             {project.image_url && (
@@ -190,16 +190,16 @@ function ProjectCard({ project }: { project: Project }) {
             )}
             <div className="flex flex-1 flex-col p-6">
                 {featured && (
-                    <p className="mb-2 text-xs text-sand-300">
+                    <p className="mb-2 text-xs text-cream-200">
                         Featured project
                     </p>
                 )}
-                <h3 className="font-display text-xl font-medium text-ink-100">
+                <h3 className="font-display text-xl font-medium text-cream-100">
                     {project.title}
                 </h3>
                 <Paragraphs
                     text={project.description}
-                    className="mt-3 space-y-3 leading-relaxed text-ink-300"
+                    className="mt-3 space-y-3 leading-relaxed text-cream-400"
                 />
                 {(project.technologies ?? []).length > 0 && (
                     <ul className="mt-4 flex flex-wrap gap-2">
@@ -235,7 +235,7 @@ function RepositoryList({
     repositories: GithubRepository[];
 }) {
     return (
-        <ul className="divide-y divide-ink-800 border-y border-ink-800">
+        <ul className="divide-y divide-night-800 border-y border-night-800">
             {repositories.map((repo) => (
                 <li key={repo.id} className="py-5">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
@@ -243,11 +243,11 @@ function RepositoryList({
                             href={repo.html_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="font-medium text-ink-100 underline-offset-4 hover:text-sand-300 hover:underline focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none"
+                            className="font-medium text-cream-100 underline-offset-4 hover:text-cream-200 hover:underline focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none"
                         >
                             {repo.custom_title || repo.name}
                         </a>
-                        <div className="flex items-center gap-4 text-sm text-ink-300 tabular-nums">
+                        <div className="flex items-center gap-4 text-sm text-cream-400 tabular-nums">
                             {repo.language && <span>{repo.language}</span>}
                             <span
                                 className="inline-flex items-center gap-1"
@@ -268,12 +268,12 @@ function RepositoryList({
                         </div>
                     </div>
                     {(repo.custom_description || repo.description) && (
-                        <p className="mt-1.5 max-w-prose leading-relaxed text-ink-300">
+                        <p className="mt-1.5 max-w-prose leading-relaxed text-cream-400">
                             {repo.custom_description || repo.description}
                         </p>
                     )}
                     {repo.notes && (
-                        <p className="mt-1.5 max-w-prose text-sm text-sand-300">
+                        <p className="mt-1.5 max-w-prose text-sm text-cream-200">
                             {repo.notes}
                         </p>
                     )}
@@ -301,7 +301,7 @@ function CompetitionList({ competitions }: { competitions: Competition[] }) {
             {competitions.map((item) => (
                 <li
                     key={item.id}
-                    className="flex flex-col overflow-hidden rounded-2xl border border-ink-800"
+                    className="flex flex-col overflow-hidden rounded-2xl border border-night-800"
                 >
                     {item.image_url && (
                         <img
@@ -313,14 +313,14 @@ function CompetitionList({ competitions }: { competitions: Competition[] }) {
                     )}
                     <div className="flex flex-1 flex-col p-6">
                         {item.achievement && (
-                            <p className="font-display text-lg text-sand-300">
+                            <p className="font-display text-lg text-cream-200">
                                 {item.achievement}
                             </p>
                         )}
-                        <h3 className="mt-1 text-lg font-medium text-ink-100">
+                        <h3 className="mt-1 text-lg font-medium text-cream-100">
                             {item.name}
                         </h3>
-                        <p className="mt-1 text-sm text-ink-300">
+                        <p className="mt-1 text-sm text-cream-400">
                             {[
                                 competitionTypeLabels[item.type],
                                 item.organizer,
@@ -331,14 +331,14 @@ function CompetitionList({ competitions }: { competitions: Competition[] }) {
                                 .join(', ')}
                         </p>
                         {item.role && (
-                            <p className="mt-3 text-sm text-ink-100">
+                            <p className="mt-3 text-sm text-cream-100">
                                 Role: {item.role}
                             </p>
                         )}
                         {item.description && (
                             <Paragraphs
                                 text={item.description}
-                                className="mt-3 space-y-3 leading-relaxed text-ink-300"
+                                className="mt-3 space-y-3 leading-relaxed text-cream-400"
                             />
                         )}
                         {item.url && (
@@ -389,10 +389,10 @@ export default function Portfolio({
                 )}
             </Head>
 
-            <div className="portfolio-root dark min-h-screen bg-ink-950 font-sans text-ink-100 antialiased selection:bg-sand-300 selection:text-ink-950">
+            <div className="portfolio-root dark min-h-screen bg-night-950 font-sans text-cream-100 antialiased selection:bg-cream-200 selection:text-night-950">
                 <a
                     href="#main"
-                    className="sr-only rounded-md bg-sand-300 px-4 py-2 text-ink-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+                    className="sr-only rounded-md bg-cream-200 px-4 py-2 text-night-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
                 >
                     Skip to content
                 </a>
@@ -414,19 +414,19 @@ export default function Portfolio({
                             {profile?.about && (
                                 <Paragraphs
                                     text={profile.about}
-                                    className="max-w-prose space-y-5 text-lg leading-relaxed text-ink-300"
+                                    className="max-w-prose space-y-5 text-lg leading-relaxed text-cream-400"
                                 />
                             )}
                             {(profile?.interests ?? []).length > 0 && (
                                 <div className="mt-10">
-                                    <h3 className="mb-3 text-sm text-ink-300">
+                                    <h3 className="mb-3 text-sm text-cream-400">
                                         Interests
                                     </h3>
                                     <ul className="flex flex-wrap gap-2">
                                         {profile!.interests!.map((interest) => (
                                             <li
                                                 key={interest}
-                                                className="rounded-full bg-ink-900 px-3.5 py-1.5 text-sm text-ink-100"
+                                                className="rounded-full bg-night-900 px-3.5 py-1.5 text-sm text-cream-100"
                                             >
                                                 {interest}
                                             </li>
@@ -442,7 +442,7 @@ export default function Portfolio({
                             <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                                 {skillCategories.map((category) => (
                                     <div key={category.id}>
-                                        <dt className="mb-3 font-medium text-ink-100">
+                                        <dt className="mb-3 font-medium text-cream-100">
                                             {category.name}
                                         </dt>
                                         <dd>
@@ -451,7 +451,7 @@ export default function Portfolio({
                                                     (skill) => (
                                                         <li
                                                             key={skill.id}
-                                                            className="rounded-md border border-ink-800 bg-ink-900 px-3 py-1 text-sm text-ink-100"
+                                                            className="rounded-md border border-night-800 bg-night-900 px-3 py-1 text-sm text-cream-100"
                                                         >
                                                             {skill.name}
                                                         </li>
@@ -486,7 +486,7 @@ export default function Portfolio({
                             {repositories.length > 0 && (
                                 <div className={projects.length ? 'mt-14' : ''}>
                                     <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-                                        <h3 className="inline-flex items-center gap-2 font-medium text-ink-100">
+                                        <h3 className="inline-flex items-center gap-2 font-medium text-cream-100">
                                             <Github className="size-4" />
                                             Open source on GitHub
                                         </h3>
@@ -516,7 +516,7 @@ export default function Portfolio({
                     <Section id="contact" title="Contact">
                         <div className="grid gap-12 lg:grid-cols-[1fr_16rem]">
                             <div>
-                                <p className="mb-8 max-w-prose text-lg leading-relaxed text-ink-300">
+                                <p className="mb-8 max-w-prose text-lg leading-relaxed text-cream-400">
                                     Have a project, an internship or a hackathon
                                     team in mind? Send a message and I'll reply
                                     by email.
@@ -526,12 +526,12 @@ export default function Portfolio({
                             <div className="space-y-6">
                                 {profile?.email && (
                                     <div>
-                                        <h3 className="mb-1 text-sm text-ink-300">
+                                        <h3 className="mb-1 text-sm text-cream-400">
                                             Email
                                         </h3>
                                         <a
                                             href={`mailto:${profile.email}`}
-                                            className="break-all text-ink-100 underline-offset-4 hover:text-sand-300 hover:underline"
+                                            className="break-all text-cream-100 underline-offset-4 hover:text-cream-200 hover:underline"
                                         >
                                             {profile.email}
                                         </a>
@@ -539,7 +539,7 @@ export default function Portfolio({
                                 )}
                                 {socialLinks.length > 0 && (
                                     <div>
-                                        <h3 className="mb-1 text-sm text-ink-300">
+                                        <h3 className="mb-1 text-sm text-cream-400">
                                             Elsewhere
                                         </h3>
                                         <div className="-ml-2.5">
@@ -552,12 +552,12 @@ export default function Portfolio({
                     </Section>
                 </main>
 
-                <footer className="border-t border-ink-800">
-                    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-8 text-sm text-ink-300 md:px-8">
+                <footer className="border-t border-night-800">
+                    <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-8 text-sm text-cream-400 md:px-8">
                         <p>
                             © {new Date().getFullYear()} {displayName}
                         </p>
-                        <a href="#home" className="hover:text-ink-100">
+                        <a href="#home" className="hover:text-cream-100">
                             Back to top
                         </a>
                     </div>

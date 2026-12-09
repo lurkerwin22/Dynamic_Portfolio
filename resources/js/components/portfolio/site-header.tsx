@@ -17,14 +17,14 @@ export default function SiteHeader({
     const [open, setOpen] = useState(false);
 
     const linkClass =
-        'rounded-md px-3 py-2 text-sm text-ink-300 transition-colors hover:text-ink-100 focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none';
+        'rounded-md px-3 py-2 text-sm text-cream-400 transition-colors hover:text-cream-100 focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none';
 
     return (
-        <header className="sticky top-0 z-40 border-b border-ink-800/80 bg-ink-950/90 backdrop-blur">
+        <header className="sticky top-0 z-40 border-b border-night-800/80 bg-night-950/90 backdrop-blur">
             <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 md:px-8">
                 <a
                     href="#home"
-                    className="font-display text-lg text-ink-100 focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none"
+                    className="font-display text-lg text-cream-100 focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none"
                 >
                     {name}
                 </a>
@@ -42,7 +42,7 @@ export default function SiteHeader({
                             <li>
                                 <Link
                                     href={dashboard()}
-                                    className="ml-2 rounded-md border border-ink-800 px-3 py-1.5 text-sm text-ink-100 hover:border-ink-600"
+                                    className="ml-2 rounded-md border border-night-800 px-3 py-1.5 text-sm text-cream-100 hover:border-night-600"
                                 >
                                     Dashboard
                                 </Link>
@@ -53,7 +53,7 @@ export default function SiteHeader({
 
                 <button
                     type="button"
-                    className="rounded-md p-2 text-ink-100 md:hidden"
+                    className="rounded-md p-2 text-cream-100 md:hidden"
                     aria-expanded={open}
                     aria-controls="mobile-nav"
                     aria-label={open ? 'Close menu' : 'Open menu'}
@@ -71,7 +71,7 @@ export default function SiteHeader({
                 <nav
                     id="mobile-nav"
                     aria-label="Sections"
-                    className="border-t border-ink-800 px-3 py-3 md:hidden"
+                    className="border-t border-night-800 px-3 py-3 md:hidden"
                 >
                     <ul className="grid">
                         {links.map((link) => (

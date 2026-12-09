@@ -22,7 +22,7 @@ export default function SocialIcons({ links }: { links: SocialLink[] }) {
                             rel="noopener noreferrer"
                             aria-label={label}
                             title={label}
-                            className="flex size-10 items-center justify-center rounded-full text-ink-300 transition-colors hover:bg-ink-900 hover:text-sand-300 focus-visible:ring-2 focus-visible:ring-sand-300 focus-visible:outline-none"
+                            className="flex size-10 items-center justify-center rounded-full text-cream-400 transition-colors hover:bg-night-900 hover:text-cream-200 focus-visible:ring-2 focus-visible:ring-cream-200 focus-visible:outline-none"
                         >
                             <Icon className="size-5" />
                         </a>

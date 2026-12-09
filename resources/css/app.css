@@ -13,17 +13,18 @@
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
-    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    --font-display:
+        'Bricolage Grotesque', 'Instrument Sans', ui-sans-serif, sans-serif;
 
-    /* Public portfolio palette (always dark). */
-    --color-ink-950: #0c1422;
-    --color-ink-900: #111c2e;
-    --color-ink-800: #1d2a40;
-    --color-ink-600: #3a4a63;
-    --color-ink-300: #93a1b5;
-    --color-ink-100: #e4e9f1;
-    --color-sand-300: #e2c391;
-    --color-sand-400: #d4ae72;
+    /* Public portfolio palette (always dark): black and cream. */
+    --color-night-950: #0a0a09;
+    --color-night-900: #141311;
+    --color-night-800: #2a2823;
+    --color-night-600: #4a463e;
+    --color-cream-400: #a9a192;
+    --color-cream-300: #d9ccb2;
+    --color-cream-200: #e9dfca;
+    --color-cream-100: #f3ede1;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -173,7 +174,7 @@
 }
 
 html:has(.portfolio-root) {
-    background-color: #0c1422;
+    background-color: #0a0a09;
     scroll-behavior: smooth;
 }
 

@@ -14,12 +14,12 @@ export default function Section({
         <section
             id={id}
             aria-labelledby={`${id}-title`}
-            className="scroll-mt-20 border-t border-ink-800 py-16 md:py-24"
+            className="scroll-mt-20 border-t border-night-800 py-16 md:py-24"
         >
-            <div className="grid gap-8 lg:grid-cols-[13rem_1fr] lg:gap-12">
+            <div className="grid gap-8 lg:grid-cols-[16rem_1fr] lg:gap-12">
                 <h2
                     id={`${id}-title`}
-                    className="font-display text-2xl font-medium text-ink-100 lg:sticky lg:top-24 lg:self-start"
+                    className="font-display text-3xl font-semibold tracking-tight text-cream-100 lg:sticky lg:top-24 lg:self-start lg:text-4xl"
                 >
                     {title}
                 </h2>
@@ -53,7 +53,7 @@ export function Paragraphs({
 
 export function Tag({ children }: { children: ReactNode }) {
     return (
-        <span className="inline-flex items-center rounded-full border border-ink-800 px-2.5 py-0.5 text-xs text-ink-300">
+        <span className="inline-flex items-center rounded-full border border-night-800 px-2.5 py-0.5 text-xs text-cream-400">
             {children}
         </span>
     );
