@@ -8,8 +8,10 @@ use App\Http\Requests\Admin\GithubRepositoryRequest;
 use App\Models\GithubRepository;
 use App\Services\GitHubService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 class GithubRepositoryController extends Controller
 {
@@ -34,6 +36,12 @@ class GithubRepositoryController extends Controller
             $result = $github->sync();
         } catch (GitHubSyncException $exception) {
             $this->toast($exception->getMessage(), 'error');
+
+            return back();
+        } catch (Throwable $exception) {
+            // Never show a 500 page for a failed sync; log it and explain.
+            report($exception);
+            $this->toast('Sync failed: '.Str::limit($exception->getMessage(), 200).' (details in storage/logs/laravel.log)', 'error');
 
             return back();
         }

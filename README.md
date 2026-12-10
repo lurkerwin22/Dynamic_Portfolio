@@ -133,6 +133,10 @@ Supported syntax (GitHub-flavored Markdown):
 
 For safety, raw HTML is stripped and unsafe links such as `javascript:` are removed before anything is displayed. Rendering uses the CommonMark library already bundled with Laravel, so no extra package is needed.
 
+## Site icon
+
+Put your logo at `public/images/logo.png` (a square PNG, ideally 512×512). It is used automatically as the browser tab icon and the home-screen icon on phones. If the file is missing, the default icons are used. After replacing the file, refresh the page; if the old icon still shows, hard-refresh with Ctrl+F5.
+
 ## Database
 
 SQLite by default (`database/database.sqlite`).
@@ -236,6 +240,23 @@ Run `php artisan storage:link` once, and make sure `APP_URL` matches the address
 
 **`403` on `/dashboard`**
 The logged-in account isn't an administrator. Create one with `php artisan app:create-admin`.
+
+**GitHub sync says "PHP could not verify GitHub's SSL certificate (cURL error 60)"**
+This is common on Windows: PHP has no list of trusted certificates, so it can't open HTTPS connections. To fix it:
+
+1. Download `cacert.pem` from https://curl.se/docs/caextract.html and save it, for example as `C:\php\extras\ssl\cacert.pem`.
+2. Find your `php.ini` with `php --ini`, open it, and set (remove the leading `;` if present):
+
+    ```ini
+    extension=curl
+    extension=openssl
+    curl.cainfo = "C:\php\extras\ssl\cacert.pem"
+    openssl.cafile = "C:\php\extras\ssl\cacert.pem"
+    ```
+
+3. Stop `php artisan serve` (Ctrl+C), start it again, and click **Sync now**.
+
+Any other sync error is shown in the dashboard, and the full details are written to `storage/logs/laravel.log`.
 
 **GitHub sync says the rate limit was reached**
 Wait for the time shown in the message. The limit is per IP address, so other tools on your network count toward it.

@@ -47,15 +47,20 @@ class GitHubService
                         'X-GitHub-Api-Version' => '2022-11-28',
                         'User-Agent' => config('app.name', 'Laravel').' portfolio',
                     ])
-                    ->timeout(15)
+                    ->connectTimeout(10)
+                    ->timeout(20)
+                    // Retry brief network hiccups; HTTP errors are handled below.
+                    ->retry(2, 500, fn ($exception) => $exception instanceof ConnectionException, throw: false)
                     ->get('/users/'.rawurlencode($username).'/repos', [
                         'type' => 'owner',
                         'sort' => 'updated',
                         'per_page' => self::PER_PAGE,
                         'page' => $page,
                     ]);
-            } catch (ConnectionException) {
-                throw GitHubSyncException::unreachable();
+            } catch (ConnectionException $exception) {
+                report($exception);
+
+                throw GitHubSyncException::unreachable($exception->getMessage());
             }
 
             if ($response->failed()) {
@@ -64,11 +69,11 @@ class GitHubService
 
             $batch = $response->json();
 
-            if (! is_array($batch)) {
-                throw GitHubSyncException::unreachable();
+            if (! is_array($batch) || ! array_is_list($batch)) {
+                throw GitHubSyncException::unreachable('GitHub returned an unexpected response.');
             }
 
-            array_push($repositories, ...array_values($batch));
+            array_push($repositories, ...$batch);
 
             if (count($batch) < self::PER_PAGE) {
                 break;

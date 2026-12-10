@@ -4,6 +4,7 @@ namespace App\Exceptions;
 
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 /**
@@ -31,8 +32,29 @@ class GitHubSyncException extends RuntimeException
         return new self("GitHub returned an unexpected error (HTTP {$response->status()}). Please try again later.");
     }
 
-    public static function unreachable(): self
+    /**
+     * The request never got a response (network, SSL or timeout problem).
+     */
+    public static function unreachable(?string $reason = null): self
     {
-        return new self('Could not reach GitHub. Check your internet connection and try again.');
+        $reason = (string) $reason;
+
+        if (str_contains($reason, 'cURL error 60') || stripos($reason, 'SSL certificate') !== false || stripos($reason, 'certificate verify') !== false) {
+            return new self(
+                "PHP could not verify GitHub's SSL certificate (cURL error 60). Your PHP installation is missing its CA certificate bundle: set curl.cainfo and openssl.cafile in php.ini (see the README's Troubleshooting section), then restart the server."
+            );
+        }
+
+        if (str_contains($reason, 'cURL error 28') || stripos($reason, 'timed out') !== false) {
+            return new self('GitHub took too long to respond. Check your internet connection and try again.');
+        }
+
+        if (str_contains($reason, 'cURL error 6') || stripos($reason, 'resolve host') !== false) {
+            return new self('Could not find api.github.com. Check your internet connection, VPN or proxy and try again.');
+        }
+
+        return new self(
+            'Could not reach GitHub'.($reason !== '' ? ': '.Str::limit($reason, 200) : '. Check your internet connection and try again.')
+        );
     }
 }

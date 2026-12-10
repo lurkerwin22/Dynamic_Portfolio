@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
-        
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -31,9 +30,16 @@
             }
         </style>
 
-        <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @if (file_exists(public_path('images/logo.png')))
+            {{-- Site logo; the version query makes browsers pick up a replaced file. --}}
+            @php($logoVersion = filemtime(public_path('images/logo.png')))
+            <link rel="icon" href="/images/logo.png?v={{ $logoVersion }}" type="image/png">
+            <link rel="apple-touch-icon" href="/images/logo.png?v={{ $logoVersion }}">
+        @else
+            <link rel="icon" href="/favicon.ico" sizes="any">
+            <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+            <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+        @endif
 
         @fonts
 

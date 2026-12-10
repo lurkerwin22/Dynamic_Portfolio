@@ -4,6 +4,7 @@ namespace Tests\Feature\Portfolio;
 
 use App\Models\GithubRepository;
 use App\Models\User;
+use App\Services\GitHubService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
@@ -135,6 +136,27 @@ class GitHubSyncTest extends TestCase
         $repo->refresh();
         $this->assertSame('Nice name', $repo->custom_title);
         $this->assertSame('Original', $repo->description);
+    }
+
+    public function test_ssl_certificate_errors_explain_the_fix(): void
+    {
+        Http::fake(['api.github.com/*' => Http::failedConnection('cURL error 60: SSL certificate problem: unable to get local issuer certificate')]);
+
+        $this->post(route('admin.github.sync'))
+            ->assertRedirect()
+            ->assertInertiaFlash('toast.type', 'error')
+            ->assertInertiaFlash('toast.message', "PHP could not verify GitHub's SSL certificate (cURL error 60). Your PHP installation is missing its CA certificate bundle: set curl.cainfo and openssl.cafile in php.ini (see the README's Troubleshooting section), then restart the server.");
+    }
+
+    public function test_unexpected_failures_do_not_crash_the_page(): void
+    {
+        $this->mock(GitHubService::class, function ($mock) {
+            $mock->shouldReceive('sync')->andThrow(new \RuntimeException('Disk is full'));
+        });
+
+        $this->post(route('admin.github.sync'))
+            ->assertRedirect()
+            ->assertInertiaFlash('toast.type', 'error');
     }
 
     /**
