@@ -1,11 +1,35 @@
+
+# Frontend build tools
 FROM node:22-bookworm AS node
 
-FROM dunglas/frankenphp:1-php8.4-bookworm AS base
+# PHP and Apache base
+FROM php:8.4-apache-bookworm AS base
 
-RUN install-php-extensions intl zip pdo_sqlite sqlite3 gd exif bcmath
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libicu-dev \
+    libzip-dev \
+    libpng-dev \
+    libjpeg62-turbo-dev \
+    libfreetype6-dev \
+    libonig-dev \
+    && docker-php-ext-configure gd \
+        --with-freetype \
+        --with-jpeg \
+    && docker-php-ext-install -j"$(nproc)" \
+        pdo_sqlite \
+        intl \
+        zip \
+        gd \
+        exif \
+        bcmath \
+        mbstring \
+        opcache \
+    && a2enmod rewrite headers \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
+# Build stage
 FROM base AS build
 
 COPY --from=node /usr/local/ /usr/local/
@@ -13,14 +37,26 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 COPY composer.json composer.lock ./
 
-RUN composer install --no-dev --no-interaction --no-progress --no-scripts --prefer-dist --optimize-autoloader
+RUN composer install \
+    --no-dev \
+    --no-interaction \
+    --no-progress \
+    --no-scripts \
+    --prefer-dist \
+    --optimize-autoloader
+
 COPY package.json package-lock.json ./
 
 RUN npm install --include=optional --no-audit --no-fund
 
 COPY . .
 
-RUN mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache database
+RUN mkdir -p \
+    storage/framework/cache \
+    storage/framework/sessions \
+    storage/framework/views \
+    bootstrap/cache \
+    database
 
 RUN composer dump-autoload --no-dev --classmap-authoritative
 
@@ -35,13 +71,20 @@ RUN touch database/database.sqlite \
        DB_DATABASE=/app/database/database.sqlite \
        php artisan migrate --force
 
+# Final runtime
 FROM base AS runtime
 
 COPY --from=build --chown=www-data:www-data /app /app
 
-COPY Caddyfile /etc/frankenphp/Caddyfile
+COPY docker/portfolio.conf /etc/apache2/sites-available/portfolio.conf
 
-RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache /app/database
+RUN sed -i 's/Listen 80/Listen 10000/' /etc/apache2/ports.conf \
+    && a2dissite 000-default \
+    && a2ensite portfolio \
+    && chown -R www-data:www-data \
+        /app/storage \
+        /app/bootstrap/cache \
+        /app/database
 
 ENV PORT=10000 \
     APP_ENV=production \
@@ -55,5 +98,4 @@ ENV PORT=10000 \
 
 EXPOSE 10000
 
-
-CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
+CMD ["apache2-foreground"]
