@@ -55,6 +55,5 @@ ENV PORT=10000 \
 
 EXPOSE 10000
 
-USER www-data
 
 CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]
