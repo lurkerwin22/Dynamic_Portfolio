@@ -14,10 +14,9 @@ COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 COPY composer.json composer.lock ./
 
 RUN composer install --no-dev --no-interaction --no-progress --no-scripts --prefer-dist --optimize-autoloader
-
 COPY package.json package-lock.json ./
 
-RUN npm ci
+RUN npm install --include=optional --no-audit --no-fund
 
 COPY . .
 
