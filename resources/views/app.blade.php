@@ -30,16 +30,11 @@
             }
         </style>
 
-        @if (file_exists(public_path('images/logo.png')))
-            {{-- Site logo; the version query makes browsers pick up a replaced file. --}}
-            @php($logoVersion = filemtime(public_path('images/logo.png')))
-            <link rel="icon" href="/images/logo.png?v={{ $logoVersion }}" type="image/png">
-            <link rel="apple-touch-icon" href="/images/logo.png?v={{ $logoVersion }}">
-        @else
-            <link rel="icon" href="/favicon.ico" sizes="any">
-            <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-            <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-        @endif
+        @php($faviconVersion = filemtime(public_path('images/logo.jpg')))
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v={{ $faviconVersion }}">
+        <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v={{ $faviconVersion }}">
+        <link rel="icon" type="image/x-icon" href="/favicon.ico?v={{ $faviconVersion }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v={{ $faviconVersion }}">
 
         @fonts
 

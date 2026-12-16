@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\CertificateController;
 use App\Http\Controllers\Admin\CompetitionController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -31,6 +32,7 @@ Route::middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
         Route::resource('social-links', SocialLinkController::class)->except('show');
 
         Route::resource('skills', SkillController::class)->except('show');
+        Route::resource('certificates', CertificateController::class)->except('show');
         Route::resource('skill-categories', SkillCategoryController::class)->except(['index', 'show']);
 
         Route::resource('experiences', ExperienceController::class)->except('show');

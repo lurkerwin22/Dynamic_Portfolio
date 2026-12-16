@@ -27,6 +27,7 @@ class SkillRequest extends FormRequest
 
         return [
             'skill_category_id' => ['required', 'integer', 'exists:skill_categories,id'],
+            'level' => ['required', Rule::in(['beginner', 'intermediate', 'expert'])],
             'name' => [
                 'required', 'string', 'max:80',
                 Rule::unique('skills', 'name')

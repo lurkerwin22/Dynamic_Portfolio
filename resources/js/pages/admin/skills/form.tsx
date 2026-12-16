@@ -26,6 +26,7 @@ export default function SkillForm({
                 '',
         ),
         name: skill?.name ?? '',
+        level: skill?.level ?? 'beginner',
         sort_order: String(skill?.sort_order ?? 0),
     });
 
@@ -80,6 +81,13 @@ export default function SkillForm({
                                 }
                                 required
                             />
+                        </FormField>
+                        <FormField label="Proficiency level" htmlFor="level" error={form.errors.level}>
+                            <ChoiceSelect id="level" value={form.data.level} onChange={(value) => form.setData('level', value as 'beginner' | 'intermediate' | 'expert')} choices={[
+                                { value: 'beginner', label: 'Beginner' },
+                                { value: 'intermediate', label: 'Intermediate' },
+                                { value: 'expert', label: 'Expert' },
+                            ]} />
                         </FormField>
                         <FormField
                             label="Display order"

@@ -1,5 +1,7 @@
 import { Head, usePage } from '@inertiajs/react';
 import {
+    ArrowLeft,
+    ArrowRight,
     ArrowUpRight,
     FileText,
     GitFork,
@@ -8,7 +10,7 @@ import {
     Star,
     Trophy,
 } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import ContactForm from '@/components/portfolio/contact-form';
 import Markdown from '@/components/markdown';
 import Section, { Tag } from '@/components/portfolio/section';
@@ -23,6 +25,7 @@ import {
 } from '@/lib/portfolio';
 import { cn } from '@/lib/utils';
 import type {
+    Certificate,
     Competition,
     Experience,
     GithubRepository,
@@ -36,12 +39,22 @@ type Props = {
     profile: Profile | null;
     socialLinks: SocialLink[];
     skillCategories: SkillCategory[];
+    certificates: Certificate[];
     experiences: Experience[];
     projects: Project[];
     repositories: GithubRepository[];
     competitions: Competition[];
 };
+const levelStyles: Record<string, string> = {
+    beginner:
+        'bg-[#8C6239]/10 text-[#C49A6C] border border-[#8C6239]/30',
 
+    intermediate:
+        'bg-[#9299A3]/10 text-[#C2C8D0] border border-[#9299A3]/30',
+
+    expert:
+        'bg-[#B89645]/10 text-[#D8BD78] border border-[#B89645]/30',
+};
 const focusRing =
     'focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none';
 
@@ -459,10 +472,41 @@ function CompetitionTimeline({
     );
 }
 
+function CertificateCarousel({ certificates }: { certificates: Certificate[] }) {
+    const track = useRef<HTMLDivElement>(null);
+    const scroll = (direction: -1 | 1) => {
+        const node = track.current;
+        if (node) node.scrollBy({ left: direction * Math.max(280, node.clientWidth * 0.78), behavior: 'smooth' });
+    };
+
+    return (
+        <div className="relative">
+            <div className="mb-5 flex justify-end gap-2">
+                <button type="button" aria-label="Previous certificates" onClick={() => scroll(-1)} className="rounded-full border border-paper-200 p-2 text-coal-800 transition hover:border-gold-500 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500"><ArrowLeft className="size-4" /></button>
+                <button type="button" aria-label="Next certificates" onClick={() => scroll(1)} className="rounded-full border border-paper-200 p-2 text-coal-800 transition hover:border-gold-500 hover:text-gold-700 focus-visible:ring-2 focus-visible:ring-gold-500"><ArrowRight className="size-4" /></button>
+            </div>
+            <div ref={track} className="flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-4 [scrollbar-width:thin]">
+                {certificates.map((certificate) => (
+                    <article key={certificate.id} className="w-[min(82vw,22rem)] shrink-0 snap-start overflow-hidden rounded-2xl border border-paper-200 bg-paper-100/70">
+                        {certificate.image_url ? <img src={certificate.image_url} alt={`${certificate.title} certificate`} loading="lazy" className="aspect-[16/10] w-full bg-paper-200 object-contain" /> : <div className="flex aspect-[16/10] items-center justify-center bg-coal-950 text-gold-400"><Trophy className="size-12" /></div>}
+                        <div className="p-5">
+                            <h3 className="font-semibold text-coal-950">{certificate.title}</h3>
+                            <p className="mt-1 text-sm text-coal-700">{certificate.issuer}</p>
+                            {certificate.issued_at && <p className="mt-3 text-xs font-medium text-gold-700">Issued {formatMonthYear(certificate.issued_at)}</p>}
+                            {certificate.credential_url && <a href={certificate.credential_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-coal-950 underline-offset-4 hover:text-gold-700 hover:underline">View credential <ArrowUpRight className="size-3.5" /></a>}
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    );
+}
+
 export default function Portfolio({
     profile,
     socialLinks,
     skillCategories,
+    certificates,
     experiences,
     projects,
     repositories,
@@ -476,6 +520,7 @@ export default function Portfolio({
 
     const navLinks: NavLink[] = [
         hasAbout && { id: 'about', label: 'About' },
+        certificates.length > 0 && { id: 'certificates', label: 'Certificates' },
         skillCategories.length > 0 && { id: 'skills', label: 'Skills' },
         experiences.length > 0 && { id: 'experience', label: 'Experience' },
         hasProjects && { id: 'projects', label: 'Projects' },
@@ -541,6 +586,12 @@ export default function Portfolio({
                         </Section>
                     )}
 
+                    {certificates.length > 0 && (
+                        <Section id="certificates" title="Certificates">
+                            <CertificateCarousel certificates={certificates} />
+                        </Section>
+                    )}
+
                     {skillCategories.length > 0 && (
                         <Section id="skills" title="Skills">
                             <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
@@ -557,7 +608,15 @@ export default function Portfolio({
                                                             key={skill.id}
                                                             className="rounded-md border border-paper-200 bg-paper-100 px-3 py-1 text-sm text-coal-950"
                                                         >
-                                                            {skill.name}
+                                                            <span>{skill.name}</span>
+                                                            <span
+                                                                className={`ml-2 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide ${
+                                                                    levelStyles[skill.level?.toLowerCase()] ??
+                                                                    'bg-gray-500/15 text-gray-600'
+                                                                }`}
+                                                            >
+                                                                {skill.level}
+                                                            </span>
                                                         </li>
                                                     ),
                                                 )}

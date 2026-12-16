@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ContactMessageRequest;
+use App\Models\Certificate;
 use App\Models\Competition;
 use App\Models\ContactMessage;
 use App\Models\Experience;
@@ -24,11 +25,12 @@ class PortfolioController extends Controller
     {
         return Inertia::render('portfolio', [
             'profile' => Profile::current(),
+            'certificates' => Certificate::query()->ordered()->get(),
             'socialLinks' => SocialLink::query()->ordered()->get(['id', 'platform', 'url']),
             'skillCategories' => SkillCategory::query()
                 ->ordered()
                 ->whereHas('skills')
-                ->with('skills:id,skill_category_id,name')
+                ->with('skills:id,skill_category_id,name,level')
                 ->get(['id', 'name']),
             'experiences' => Experience::query()->ordered()->get(),
             'projects' => Project::query()->ordered()->get(),

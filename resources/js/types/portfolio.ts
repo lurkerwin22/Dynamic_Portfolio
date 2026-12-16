@@ -23,7 +23,18 @@ export type Skill = {
     id: number;
     skill_category_id: number;
     name: string;
+    level: 'beginner' | 'intermediate' | 'expert';
     sort_order?: number;
+};
+
+export type Certificate = {
+    id: number;
+    title: string;
+    issuer: string;
+    issued_at: string | null;
+    credential_url: string | null;
+    image_url: string | null;
+    sort_order: number;
 };
 
 export type SkillCategory = {

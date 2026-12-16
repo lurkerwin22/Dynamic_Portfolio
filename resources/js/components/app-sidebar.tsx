@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import {
+    Award,
     Briefcase,
     FolderGit2,
     Github,
@@ -44,6 +45,7 @@ const overviewItems: NavItem[] = [
 const contentItems: NavItem[] = [
     { title: 'Profile & About', href: admin.profile.edit(), icon: UserRound },
     { title: 'Social links', href: admin.socialLinks.index(), icon: Link2 },
+    { title: 'Certificates', href: '/admin/certificates', icon: Award },
     { title: 'Skills', href: admin.skills.index(), icon: Sparkles },
     { title: 'Experience', href: admin.experiences.index(), icon: Briefcase },
     { title: 'Projects', href: admin.projects.index(), icon: FolderGit2 },

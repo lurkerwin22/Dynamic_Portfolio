@@ -111,6 +111,9 @@ export default function SkillsIndex({
                                                 >
                                                     {skill.name}
                                                 </Link>
+                                                <span className="ml-2 rounded-full bg-muted px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                                                    {skill.level}
+                                                </span>
                                                 <ConfirmDelete
                                                     url={
                                                         admin.skills.destroy(
